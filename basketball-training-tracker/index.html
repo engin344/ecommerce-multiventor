@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basketball Training Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Basketball Training Tracker home">
+          <span class="brand__icon" aria-hidden="true">🏀</span>
+          <span>HoopTracker</span>
+        </a>
+        <div class="topbar__links">
+          <a href="#log">Log</a>
+          <a href="#stats">Stats</a>
+          <a href="#plan">Plan</a>
+        </div>
+      </nav>
+
+      <section id="top" class="hero__content">
+        <div>
+          <p class="eyebrow">Simple daily progress tracker</p>
+          <h1>Track your shots, minutes, and basketball habits.</h1>
+          <p class="hero__text">
+            Add each workout, watch your totals update instantly, and keep a clean record of the skills you are building.
+          </p>
+          <a class="button button--primary" href="#log">Log today's workout</a>
+        </div>
+        <aside class="hero-card" aria-label="Training focus card">
+          <p class="hero-card__label">Today's focus</p>
+          <h2>Form shooting + handles</h2>
+          <ul>
+            <li>50 close-range makes</li>
+            <li>20 minutes ball handling</li>
+            <li>10 free throws under pressure</li>
+          </ul>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section id="stats" class="section stats" aria-labelledby="stats-title">
+        <div class="section__heading">
+          <p class="eyebrow">Progress at a glance</p>
+          <h2 id="stats-title">Your training numbers</h2>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-card__label">Workouts</span>
+            <strong id="totalWorkouts">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Minutes</span>
+            <strong id="totalMinutes">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Shots Made</span>
+            <strong id="totalMakes">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Best Skill</span>
+            <strong id="topSkill">None yet</strong>
+          </article>
+        </div>
+      </section>
+
+      <section id="log" class="section tracker-layout" aria-labelledby="log-title">
+        <div class="form-panel">
+          <div class="section__heading section__heading--compact">
+            <p class="eyebrow">Training log</p>
+            <h2 id="log-title">Add a workout</h2>
+            <p>Fill out the form after practice. Your entries stay saved in this browser.</p>
+          </div>
+
+          <form id="workoutForm" class="workout-form">
+            <label>
+              Date
+              <input id="date" name="date" type="date" required />
+            </label>
+            <label>
+              Main skill
+              <select id="skill" name="skill" required>
+                <option value="Shooting">Shooting</option>
+                <option value="Ball Handling">Ball Handling</option>
+                <option value="Finishing">Finishing</option>
+                <option value="Defense">Defense</option>
+                <option value="Conditioning">Conditioning</option>
+              </select>
+            </label>
+            <label>
+              Minutes trained
+              <input id="minutes" name="minutes" type="number" min="1" max="300" placeholder="45" required />
+            </label>
+            <label>
+              Shots made
+              <input id="makes" name="makes" type="number" min="0" max="2000" placeholder="120" required />
+            </label>
+            <label class="form-panel__wide">
+              Notes
+              <textarea id="notes" name="notes" rows="4" placeholder="Example: Worked on quick release and weak-hand dribbles."></textarea>
+            </label>
+            <button class="button button--primary form-panel__wide" type="submit">Save workout</button>
+          </form>
+        </div>
+
+        <div class="history-panel">
+          <div class="history-panel__top">
+            <div>
+              <p class="eyebrow">Saved sessions</p>
+              <h2>Workout history</h2>
+            </div>
+            <button id="clearAll" class="button button--ghost" type="button">Clear all</button>
+          </div>
+          <div id="workoutList" class="workout-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="plan" class="section plan" aria-labelledby="plan-title">
+        <div class="section__heading">
+          <p class="eyebrow">Starter plan</p>
+          <h2 id="plan-title">A simple weekly routine</h2>
+          <p>Use this as a beginner-friendly plan, then adjust it as your goals change.</p>
+        </div>
+        <div class="plan-grid">
+          <article><span>Mon</span><strong>Shooting form</strong><p>Close makes, free throws, and spot shots.</p></article>
+          <article><span>Tue</span><strong>Ball handling</strong><p>Stationary control, combos, and change of pace.</p></article>
+          <article><span>Wed</span><strong>Finishing</strong><p>Layups, floaters, footwork, and contact finishes.</p></article>
+          <article><span>Thu</span><strong>Defense</strong><p>Slides, closeouts, reaction drills, and rebounding.</p></article>
+          <article><span>Fri</span><strong>Game speed</strong><p>Mix skills together in timed challenges.</p></article>
+          <article><span>Sat</span><strong>Conditioning</strong><p>Sprints, core work, mobility, and recovery shots.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built for consistent basketball practice. Keep showing up.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
